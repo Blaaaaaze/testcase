@@ -3,17 +3,20 @@ import type { OrderItem, OrderSummary } from './types.ts';
 export function calculateOrderSummary(
     items: readonly OrderItem[],
 ): OrderSummary {
-    const matched = items.filter((item) => item.status === 'matched');
-    const pendingCount = items.length - matched.length;
+    let processedCount = 0;
+    let totalKopecks = 0;
+    for (const item of items) {
+        if (item.status !== 'matched') continue;
+        processedCount++;
+        totalKopecks += item.lineTotalKopecks;
+    }
+    const pendingCount = items.length - processedCount;
 
     return {
         totalCount: items.length,
-        processedCount: matched.length,
+        processedCount,
         pendingCount,
-        totalKopecks:
-            matched.length === 0
-                ? null
-                : matched.reduce((sum, item) => sum + item.lineTotalKopecks, 0),
+        totalKopecks: processedCount ? totalKopecks : null,
         isPreliminary: pendingCount > 0,
     };
 }

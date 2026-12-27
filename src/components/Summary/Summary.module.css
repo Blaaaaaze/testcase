@@ -3,14 +3,14 @@
 }
 
 .summary__title {
-    color: #686a61;
-    font-size: 14px;
+    color: var(--color-muted);
+    font-size: var(--font-size-14);
     font-weight: 500;
 }
 
 .summary__amount {
-    margin-top: 12px;
-    font-size: clamp(32px, 8vw, 48px);
+    margin-top: var(--space-12);
+    font-size: clamp(var(--font-size-32), 8vw, 48px);
     font-weight: 500;
     line-height: 1.15;
     letter-spacing: -0.04em;
@@ -19,14 +19,14 @@
 }
 
 .summary__count {
-    margin-top: 16px;
-    font-size: 14px;
+    margin-top: var(--space-16);
+    font-size: var(--font-size-14);
 }
 
 .summary__note {
     max-width: 46ch;
-    margin-top: 8px;
-    color: #686a61;
-    font-size: 13px;
+    margin-top: var(--space-8);
+    color: var(--color-muted);
+    font-size: var(--font-size-13);
     line-height: 1.6;
 }

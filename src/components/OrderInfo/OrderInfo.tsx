@@ -1,15 +1,13 @@
 import { useId } from 'react';
-import { getOrderGuidance } from '../../features/order/guidance.ts';
-import type { Order } from '../../features/order/types.ts';
+import type { OrderGuidance } from '../../features/order/guidance.ts';
 import styles from './OrderInfo.module.css';
 
 interface OrderInfoProps {
-    order: Order;
+    guidance: OrderGuidance;
 }
 
-export function OrderInfo({ order }: OrderInfoProps) {
+export function OrderInfo({ guidance }: OrderInfoProps) {
     const titleId = useId();
-    const guidance = getOrderGuidance(order);
 
     return (
         <section className={styles['order-info']} aria-labelledby={titleId}>

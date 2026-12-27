@@ -1,21 +1,24 @@
 import { useId } from 'react';
-import { calculateOrderSummary } from '../../features/order/calculations.ts';
-import type { OrderItem } from '../../features/order/types.ts';
+import type { OrderSummary } from '../../features/order/types.ts';
 import { formatMoney } from '../../shared/lib/formatMoney.ts';
 import styles from './Summary.module.css';
 
 interface SummaryProps {
-    items: readonly OrderItem[];
+    issued: boolean;
+    summary: OrderSummary;
 }
 
-export function Summary({ items }: SummaryProps) {
+export function Summary({ summary, issued }: SummaryProps) {
     const titleId = useId();
-    const summary = calculateOrderSummary(items);
 
     return (
         <section className={styles.summary} aria-labelledby={titleId}>
             <h2 id={titleId} className={styles['summary__title']}>
-                {summary.isPreliminary ? 'Предварительный итог' : 'Итого'}
+                {issued
+                    ? 'Итого по счёту'
+                    : summary.isPreliminary
+                      ? 'Предварительный итог'
+                      : 'Итого'}
             </h2>
             <p className={styles['summary__amount']}>
                 {summary.totalKopecks === null
@@ -28,10 +31,12 @@ export function Summary({ items }: SummaryProps) {
             </p>
             {summary.isPreliminary && (
                 <p className={styles['summary__note']}>
-                    {summary.pendingCount === 1
-                        ? 'Оставшаяся позиция пока не включена в итог.'
-                        : `Не включены в итог позиции в подборе: ${summary.pendingCount}.`}{' '}
-                    После подбора сумма может измениться.
+                    {issued
+                        ? 'По оставшимся позициям подготовим отдельное предложение.'
+                        : summary.pendingCount === 1
+                          ? 'Оставшаяся позиция пока не включена в итог.'
+                          : `Не включены в итог позиции в подборе: ${summary.pendingCount}.`}{' '}
+                    {!issued && 'После подбора сумма может измениться.'}
                 </p>
             )}
         </section>

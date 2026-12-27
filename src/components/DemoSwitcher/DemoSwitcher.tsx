@@ -1,8 +1,7 @@
-import { demoScenarioIds } from '../../features/order/scenarios.ts';
-import type {
-    DemoScenario,
-    DemoScenarioId,
-} from '../../features/order/types.ts';
+import {
+    demoScenarioIds,
+    type DemoScenarioId,
+} from '../../features/order/scenarios.ts';
 import styles from './DemoSwitcher.module.css';
 
 const labels: Record<DemoScenarioId, string> = {
@@ -10,11 +9,11 @@ const labels: Record<DemoScenarioId, string> = {
     matching: 'Подбор товаров',
     proposal_ready: 'На согласовании',
     confirmed: 'Подтверждена',
-    paid: 'Подбор · счёт оплачен',
+    paid: 'Заказ подтверждён · счёт оплачен',
 };
 
 interface DemoSwitcherProps {
-    scenario: DemoScenario;
+    scenario: DemoScenarioId;
     onScenarioChange: (id: DemoScenarioId) => void;
 }
 
@@ -33,7 +32,7 @@ export function DemoSwitcher({
             <select
                 id="demo-scenario"
                 className={styles['demo-switcher__select']}
-                value={scenario.id}
+                value={scenario}
                 onChange={(event) => {
                     const id = demoScenarioIds.find(
                         (candidate) => candidate === event.target.value,

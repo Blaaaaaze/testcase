@@ -60,9 +60,12 @@ export const trainingOrder: Order = {
     number: source.number,
     processingStatus: 'matching',
     paymentStatus: source.paymentStatus,
-    currency: source.currency,
     payer: { ...source.payer },
-    invoice: { ...source.invoice },
+    invoice: {
+        number: source.invoice.number,
+        filename: source.invoice.filename,
+        url: source.invoice.url,
+        isTraining: source.invoice.isTraining,
+    },
     items,
-    processingNote: source.processingNote,
 };

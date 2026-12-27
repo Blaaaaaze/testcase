@@ -1,7 +1,7 @@
 .item {
     display: grid;
-    gap: 24px;
-    padding-block: 28px;
+    gap: var(--space-24);
+    padding-block: var(--space-28);
 }
 
 .item__names,
@@ -11,16 +11,16 @@
 
 .item__names {
     display: grid;
-    gap: 8px;
+    gap: var(--space-8);
     align-content: start;
 }
 
 .item__caption {
     display: flex;
     align-items: baseline;
-    gap: 8px;
-    color: #686a61;
-    font-size: 12px;
+    gap: var(--space-8);
+    color: var(--color-muted);
+    font-size: var(--font-size-12);
     line-height: 1.5;
 }
 
@@ -30,7 +30,7 @@
 
 .item__name {
     margin: 0;
-    font-size: 20px;
+    font-size: var(--font-size-20);
     font-weight: 600;
     line-height: 1.35;
     letter-spacing: -0.02em;
@@ -38,20 +38,20 @@
 }
 
 .item__reference {
-    color: #686a61;
-    font-size: 12px;
+    color: var(--color-muted);
+    font-size: var(--font-size-12);
     line-height: 1.6;
     overflow-wrap: anywhere;
 }
 
 .item__pending {
-    color: #b43e1d;
+    color: var(--color-accent);
 }
 
 .item__figures {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: var(--space-16);
     margin: 0;
 }
 
@@ -64,33 +64,33 @@
 }
 
 .item__value {
-    margin: 6px 0 0;
-    font-size: 16px;
+    margin: var(--space-6) 0 0;
+    font-size: var(--font-size-16);
     line-height: 1.5;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
 }
 
 .item__value--total {
-    font-size: 20px;
+    font-size: var(--font-size-20);
     font-weight: 600;
 }
 
 .item__value--unknown {
-    color: #686a61;
+    color: var(--color-muted);
 }
 
 .item__shipping {
     display: grid;
-    gap: 4px;
-    margin-top: 20px;
-    font-size: 14px;
+    gap: var(--space-4);
+    margin-top: var(--space-20);
+    font-size: var(--font-size-14);
     overflow-wrap: anywhere;
 }
 
 .item__shipping-label {
-    color: #686a61;
-    font-size: 12px;
+    color: var(--color-muted);
+    font-size: var(--font-size-12);
 }
 
 @media (min-width: 768px) {
@@ -99,13 +99,13 @@
     }
     .item {
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        gap: 40px;
-        padding-block: 32px;
+        gap: var(--space-40);
+        padding-block: var(--space-32);
     }
 
     .item__figures {
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 12px;
+        gap: var(--space-12);
     }
 
     .item__figure--total {
@@ -113,17 +113,17 @@
     }
 
     .item__value--total {
-        font-size: 16px;
+        font-size: var(--font-size-16);
     }
 }
 
 @media (min-width: 1200px) {
     .item {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: 64px;
+        gap: var(--space-64);
     }
 
     .item__value--total {
-        font-size: 20px;
+        font-size: var(--font-size-20);
     }
 }

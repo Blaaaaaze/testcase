@@ -1,6 +1,8 @@
 import { calculateOrderSummary } from './calculations.ts';
 import type { Order } from './types.ts';
 
+const noAction = 'Сейчас от вас ничего не требуется.';
+
 export interface OrderGuidance {
     title: string;
     description: string;
@@ -8,20 +10,21 @@ export interface OrderGuidance {
     actionRequired: boolean;
 }
 
-export function getOrderGuidance(order: Order): OrderGuidance {
+export function getOrderGuidance(
+    order: Order,
+    summary = calculateOrderSummary(order.items),
+): OrderGuidance {
     switch (order.processingStatus) {
         case 'received':
             return {
                 title: 'Заявка принята в работу',
                 description:
                     'Менеджер проверит состав заявки и подберёт предложения поставщиков.',
-                nextAction:
-                    'Сейчас от вас ничего не требуется. Дождитесь подбора товаров.',
+                nextAction: `${noAction} Дождитесь подбора товаров.`,
                 actionRequired: false,
             };
         case 'matching': {
-            const { processedCount, totalCount, pendingCount } =
-                calculateOrderSummary(order.items);
+            const { processedCount, totalCount, pendingCount } = summary;
             const progress =
                 pendingCount === 1
                     ? 'Уточняем предложение по оставшейся позиции.'
@@ -34,8 +37,7 @@ export function getOrderGuidance(order: Order): OrderGuidance {
                     order.paymentStatus === 'paid'
                         ? `${progress} Оплата выставленного счёта получена; подбор продолжается.`
                         : progress,
-                nextAction:
-                    'Сейчас от вас ничего не требуется. После завершения подбора проверьте предложение.',
+                nextAction: `${noAction} После завершения подбора проверьте предложение.`,
                 actionRequired: false,
             };
         }
@@ -43,32 +45,33 @@ export function getOrderGuidance(order: Order): OrderGuidance {
             return {
                 title: 'Предложение готово к согласованию',
                 description:
-                    'Товары подобраны. Можно проверить предложенные замены, количество, цены и сроки отгрузки.',
+                    'Проверьте количество, цены и сроки отгрузки по подобранным позициям.',
                 nextAction:
-                    'Проверьте предложение и сообщите менеджеру о согласии или необходимых изменениях.',
+                    'Сообщите менеджеру о согласии или необходимых изменениях.',
                 actionRequired: true,
             };
-        case 'confirmed':
+        case 'confirmed': {
+            const title = 'Состав заказа согласован';
             if (order.invoice && order.paymentStatus === 'unpaid') {
                 return {
-                    title: 'Состав заказа согласован',
+                    title,
                     description: 'Счёт на согласованные товары выставлен.',
-                    nextAction:
-                        'Проверьте счёт. Следующий шаг — оплата по согласованным условиям.',
+                    nextAction: 'Проверьте состав и сумму выставленного счёта.',
                     actionRequired: true,
                 };
             }
             return {
-                title: 'Состав заказа согласован',
+                title,
                 description:
                     order.paymentStatus === 'paid'
                         ? 'Оплата получена. Заказ передан в исполнение.'
                         : 'Менеджер готовит счёт на согласованные товары.',
                 nextAction:
                     order.paymentStatus === 'paid'
-                        ? 'Сейчас от вас ничего не требуется. Дождитесь информации об отгрузке.'
-                        : 'Сейчас от вас ничего не требуется. Дождитесь счёта от менеджера.',
+                        ? `${noAction} Дождитесь информации об отгрузке.`
+                        : `${noAction} Дождитесь счёта от менеджера.`,
                 actionRequired: false,
             };
+        }
     }
 }

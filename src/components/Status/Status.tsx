@@ -1,3 +1,4 @@
+import { BottomSheet } from '../BottomSheet/BottomSheet.tsx';
 import {
     processingStatusLabels,
     processingSteps,
@@ -11,29 +12,6 @@ interface StatusProps {
 
 export function Status({ current }: StatusProps) {
     const currentIndex = processingSteps.indexOf(current);
-    const dialogRef = useRef<HTMLDialogElement>(null);
-    const [isOpen, setIsOpen] = useState(false);
-    const titleId = useId();
-    const dialogId = useId();
-
-    useEffect(() => {
-        const desktop = window.matchMedia('(min-width: 768px)');
-        const closeOnDesktop = () => {
-            if (desktop.matches) dialogRef.current?.close();
-        };
-        desktop.addEventListener('change', closeOnDesktop);
-        return () => desktop.removeEventListener('change', closeOnDesktop);
-    }, []);
-
-    useEffect(() => {
-        if (!isOpen) return;
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.body.style.overflow = previousOverflow;
-        };
-    }, [isOpen]);
-
     const steps = (
         <ol className={styles['status__steps']}>
             {processingSteps.map((step, index) => {
@@ -77,65 +55,31 @@ export function Status({ current }: StatusProps) {
 
     return (
         <section className={styles.status} aria-label="Обработка заявки">
-            <button
-                type="button"
-                className={styles['status__trigger']}
-                aria-haspopup="dialog"
-                aria-expanded={isOpen}
-                aria-controls={dialogId}
-                onClick={() => {
-                    dialogRef.current?.showModal();
-                    setIsOpen(true);
-                }}
+            <BottomSheet
+                title="Обработка заявки"
+                closeLabel="Закрыть этапы обработки"
+                closeOnMedia="(min-width: 768px)"
+                triggerClassName={styles['status__trigger']}
+                trigger={
+                    <>
+                        <span className={styles['status__trigger-text']}>
+                            <span className={styles['status__trigger-label']}>
+                                {processingStatusLabels[current]}
+                            </span>
+                            <span className={styles['status__caption']}>
+                                Этап {currentIndex + 1} из{' '}
+                                {processingSteps.length}
+                            </span>
+                        </span>
+                        <span className={styles['status__trigger-action']}>
+                            Все этапы <span aria-hidden="true">↗</span>
+                        </span>
+                    </>
+                }
             >
-                <span className={styles['status__trigger-text']}>
-                    <span className={styles['status__trigger-label']}>
-                        {processingStatusLabels[current]}
-                    </span>
-                    <span className={styles['status__caption']}>
-                        Этап {currentIndex + 1} из {processingSteps.length}
-                    </span>
-                </span>
-                <span className={styles['status__trigger-action']}>
-                    Все этапы <span aria-hidden="true">↗</span>
-                </span>
-            </button>
-            <div className={styles['status__desktop']}>{steps}</div>
-            <dialog
-                ref={dialogRef}
-                id={dialogId}
-                className={styles['status__sheet']}
-                aria-labelledby={titleId}
-                onClose={() => setIsOpen(false)}
-                onClick={(event) => {
-                    if (event.target !== event.currentTarget) return;
-                    const bounds = event.currentTarget.getBoundingClientRect();
-                    if (
-                        event.clientX < bounds.left ||
-                        event.clientX > bounds.right ||
-                        event.clientY < bounds.top ||
-                        event.clientY > bounds.bottom
-                    )
-                        dialogRef.current?.close();
-                }}
-            >
-                <div className={styles['status__sheet-header']}>
-                    <h2 id={titleId} className={styles['status__sheet-title']}>
-                        Обработка заявки
-                    </h2>
-                    <button
-                        type="button"
-                        className={styles['status__close']}
-                        aria-label="Закрыть этапы обработки"
-                        onClick={() => dialogRef.current?.close()}
-                        autoFocus
-                    >
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
                 {steps}
-            </dialog>
+            </BottomSheet>
+            <div className={styles['status__desktop']}>{steps}</div>
         </section>
     );
 }
-import { useEffect, useId, useRef, useState } from 'react';

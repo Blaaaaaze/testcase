@@ -1,10 +1,10 @@
 .order__skip-link {
     position: fixed;
-    top: 12px;
-    left: 12px;
+    top: var(--space-12);
+    left: var(--space-12);
     z-index: 1;
-    padding: 12px;
-    background: #f6f5f0;
+    padding: var(--space-12);
+    background: var(--color-background);
     transform: translateY(-180%);
 }
 
@@ -13,18 +13,18 @@
 }
 
 .order {
-    width: calc(100% - 40px);
-    max-width: 1280px;
+    width: calc(100% - var(--page-inset-mobile));
+    max-width: var(--content-max-width);
     margin-inline: auto;
-    min-height: calc(100svh - 76px);
-    padding-block: 36px;
+    min-height: calc(100svh - var(--header-height-mobile));
+    padding-block: var(--space-36);
 }
 
 .order__title {
     display: flex;
     flex-wrap: wrap;
     column-gap: 0.3em;
-    margin-bottom: 24px;
+    margin-bottom: var(--space-24);
     font-size: clamp(36px, 8vw, 56px);
     font-weight: 500;
     line-height: 1.12;
@@ -32,36 +32,36 @@
 }
 
 .order__number {
-    color: #77786f;
+    color: var(--color-subtle);
     font-variant-numeric: lining-nums;
 }
 
 .order__summary {
     display: grid;
-    gap: 32px;
-    padding-top: 32px;
+    gap: var(--space-32);
+    padding-top: var(--space-32);
 }
 
 @media (min-width: 768px) {
     .order__summary {
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        gap: 48px;
-        padding-top: 40px;
+        gap: var(--space-48);
+        padding-top: var(--space-40);
     }
     .order {
-        width: calc(100% - 80px);
-        min-height: calc(100svh - 100px);
-        padding-block: 64px 48px;
+        width: calc(100% - var(--page-inset-tablet));
+        min-height: calc(100svh - var(--header-height-desktop));
+        padding-block: var(--space-64) var(--space-48);
     }
 
     .order__title {
-        margin-bottom: 32px;
+        margin-bottom: var(--space-32);
         font-size: clamp(56px, 6.5vw, 88px);
     }
 }
 
 @media (min-width: 1200px) {
     .order {
-        width: calc(100% - 112px);
+        width: calc(100% - var(--page-inset-desktop));
     }
 }

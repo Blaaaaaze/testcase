@@ -1,7 +1,55 @@
 :root {
+    --color-text: #292a27;
+    --color-background: #f6f5f0;
+    --color-accent: #b43e1d;
+    --color-accent-hover: #953218;
+    --color-muted: #686a61;
+    --color-subtle: #77786f;
+    --color-divider: #d6d5cd;
+    --color-border: #a6a89b;
+    --color-completed: #747b69;
+    --color-completed-text: #44483e;
+    --color-marker: #c6c7bd;
+
+    --font-size-12: 12px;
+    --font-size-13: 13px;
+    --font-size-14: 14px;
+    --font-size-15: 15px;
+    --font-size-16: 16px;
+    --font-size-20: 20px;
+    --font-size-24: 24px;
+    --font-size-28: 28px;
+    --font-size-32: 32px;
+
+    --space-4: 4px;
+    --space-6: 6px;
+    --space-8: 8px;
+    --space-12: 12px;
+    --space-16: 16px;
+    --space-20: 20px;
+    --space-24: 24px;
+    --space-28: 28px;
+    --space-32: 32px;
+    --space-36: 36px;
+    --space-40: 40px;
+    --space-48: 48px;
+    --space-64: 64px;
+
+    --content-max-width: 1280px;
+    --header-height-mobile: 76px;
+    --header-height-desktop: 100px;
+    --page-inset-mobile: 40px;
+    --page-inset-tablet: 80px;
+    --page-inset-desktop: 112px;
+    --control-size: 44px;
+    --step-size: 36px;
+    --step-offset: 17px;
+    --line-width: 1px;
+    --accent-width: 2px;
+
     font-family: Inter, 'Segoe UI', sans-serif;
-    color: #292a27;
-    background: #f6f5f0;
+    color: var(--color-text);
+    background: var(--color-background);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -32,6 +80,6 @@ a {
 }
 
 :focus-visible {
-    outline: 2px solid #b43e1d;
-    outline-offset: 4px;
+    outline: var(--accent-width) solid var(--color-accent);
+    outline-offset: var(--space-4);
 }

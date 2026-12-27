@@ -1,6 +1,11 @@
+import { useMemo } from 'react';
+import { calculateOrderSummary } from '../../features/order/calculations.ts';
+import { getOrderGuidance } from '../../features/order/guidance.ts';
+import { getInvoiceState } from '../../features/order/invoice.ts';
 import {
     createDemoScenario,
     defaultScenarioId,
+    demoScenarioIds,
 } from '../../features/order/scenarios.ts';
 import { Header } from '../../components/Header/Header.tsx';
 import { Buyer } from '../../components/Buyer/Buyer.tsx';
@@ -12,8 +17,18 @@ import { Invoice } from '../../components/Invoice/Invoice.tsx';
 import styles from './Order.module.css';
 
 export function Order() {
-    const scenario = createDemoScenario(defaultScenarioId);
-    const { order } = scenario;
+    const requested = new URLSearchParams(window.location.search).get('demo');
+    const id = demoScenarioIds.find((candidate) => candidate === requested);
+    const { order, summary, guidance, invoiceState } = useMemo(() => {
+        const order = createDemoScenario(id ?? defaultScenarioId);
+        const summary = calculateOrderSummary(order.items);
+        return {
+            order,
+            summary,
+            guidance: getOrderGuidance(order, summary),
+            invoiceState: getInvoiceState(order),
+        };
+    }, [id]);
 
     return (
         <>
@@ -30,12 +45,15 @@ export function Order() {
                 </h1>
                 <Buyer payer={order.payer} />
                 <Status current={order.processingStatus} />
-                <OrderInfo order={order} />
-                <Items items={order.items} />
+                <OrderInfo guidance={guidance} />
+                <Items items={order.items} summary={summary} />
                 <div className={styles['order__summary']}>
-                    <Summary items={order.items} />
+                    <Summary
+                        summary={summary}
+                        issued={invoiceState === 'available'}
+                    />
                     <Invoice
-                        processingStatus={order.processingStatus}
+                        state={invoiceState}
                         invoice={order.invoice}
                         paymentStatus={order.paymentStatus}
                     />

@@ -1,6 +1,5 @@
 import { useId, useState } from 'react';
-import { calculateOrderSummary } from '../../features/order/calculations.ts';
-import type { OrderItem } from '../../features/order/types.ts';
+import type { OrderItem, OrderSummary } from '../../features/order/types.ts';
 import { Item } from '../Item/Item.tsx';
 import styles from './Items.module.css';
 
@@ -8,21 +7,22 @@ type Filter = 'all' | OrderItem['status'];
 
 interface ItemsProps {
     items: readonly OrderItem[];
+    summary: OrderSummary;
 }
 
-export function Items({ items }: ItemsProps) {
+export function Items({ items, summary }: ItemsProps) {
     const [filter, setFilter] = useState<Filter>('all');
     const titleId = useId();
     const listId = useId();
-    const summary = calculateOrderSummary(items);
     const filters: { id: Filter; label: string; count: number }[] = [
         { id: 'all', label: 'Все', count: summary.totalCount },
         { id: 'matched', label: 'Подобраны', count: summary.processedCount },
         { id: 'pending', label: 'В подборе', count: summary.pendingCount },
     ];
-    const visibleItems = items.filter(
-        (item) => filter === 'all' || item.status === filter,
-    );
+    const visibleItems =
+        filter === 'all'
+            ? items
+            : items.filter((item) => item.status === filter);
 
     return (
         <section className={styles.items} aria-labelledby={titleId}>

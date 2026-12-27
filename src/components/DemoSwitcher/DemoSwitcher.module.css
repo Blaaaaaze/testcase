@@ -2,24 +2,24 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 16px;
+    gap: var(--space-8) var(--space-16);
 }
 
 .demo-switcher__label {
-    color: #686a61;
-    font-size: 13px;
+    color: var(--color-muted);
+    font-size: var(--font-size-13);
 }
 
 .demo-switcher__select {
-    min-height: 44px;
+    min-height: var(--control-size);
     max-width: 100%;
-    padding: 8px 24px 8px 0;
-    color: #292a27;
+    padding: var(--space-8) var(--space-24) var(--space-8) 0;
+    color: var(--color-text);
     background: transparent;
     border: 0;
-    border-bottom: 1px solid #a6a89b;
+    border-bottom: var(--line-width) solid var(--color-border);
     border-radius: 0;
     font: inherit;
-    font-size: 16px;
+    font-size: var(--font-size-16);
     cursor: pointer;
 }

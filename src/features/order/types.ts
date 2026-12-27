@@ -1,7 +1,5 @@
-export type ProcessingStatus =
-    'received' | 'matching' | 'proposal_ready' | 'confirmed';
-
-export type PaymentStatus = 'not_invoiced' | 'unpaid' | 'paid';
+import type { PaymentStatus, ProcessingStatus } from './statuses.ts';
+export type { PaymentStatus, ProcessingStatus } from './statuses.ts';
 
 export interface Payer {
     name: string;
@@ -18,7 +16,6 @@ export interface Invoice {
     filename: string;
     url: string;
     isTraining: boolean;
-    note: string;
 }
 
 interface ItemBase {
@@ -52,11 +49,9 @@ export interface Order {
     number: string;
     processingStatus: ProcessingStatus;
     paymentStatus: PaymentStatus;
-    currency: 'RUB';
     payer: Payer;
     invoice: Invoice | null;
     items: OrderItem[];
-    processingNote: string;
 }
 
 export interface OrderSummary {
@@ -66,14 +61,4 @@ export interface OrderSummary {
     /** null means no priced items; zero is a known amount. */
     totalKopecks: number | null;
     isPreliminary: boolean;
-}
-
-export type DemoScenarioId = ProcessingStatus | 'paid';
-
-export interface DemoScenario {
-    id: DemoScenarioId;
-    label: string;
-    description: string;
-    usesSyntheticData: boolean;
-    order: Order;
 }

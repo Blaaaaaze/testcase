@@ -1,11 +1,11 @@
-import type { PaymentStatus, ProcessingStatus } from './types.ts';
-
-export const processingSteps: readonly ProcessingStatus[] = [
+export const processingSteps = [
     'received',
     'matching',
     'proposal_ready',
     'confirmed',
-];
+] as const;
+
+export type ProcessingStatus = (typeof processingSteps)[number];
 
 export const processingStatusLabels: Record<ProcessingStatus, string> = {
     received: 'Заявка получена',
@@ -14,8 +14,10 @@ export const processingStatusLabels: Record<ProcessingStatus, string> = {
     confirmed: 'Заказ подтверждён',
 };
 
-export const paymentStatusLabels: Record<PaymentStatus, string> = {
+export const paymentStatusLabels = {
     not_invoiced: 'Счёт ещё не выставлен',
     unpaid: 'Ожидает оплаты',
     paid: 'Оплачен',
 };
+
+export type PaymentStatus = keyof typeof paymentStatusLabels;

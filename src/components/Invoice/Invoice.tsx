@@ -1,27 +1,21 @@
 import { useId } from 'react';
 import { paymentStatusLabels } from '../../features/order/statuses.ts';
-import { getInvoiceState } from '../../features/order/invoice.ts';
+import type { InvoiceState } from '../../features/order/invoice.ts';
 import type {
     Invoice as InvoiceData,
     PaymentStatus,
-    ProcessingStatus,
 } from '../../features/order/types.ts';
 import styles from './Invoice.module.css';
 
 interface InvoiceProps {
     invoice: InvoiceData | null;
     paymentStatus: PaymentStatus;
-    processingStatus: ProcessingStatus;
+    state: InvoiceState;
 }
 
-export function Invoice({
-    invoice,
-    paymentStatus,
-    processingStatus,
-}: InvoiceProps) {
+export function Invoice({ invoice, paymentStatus, state }: InvoiceProps) {
     const titleId = useId();
     const noteId = useId();
-    const state = getInvoiceState({ invoice, paymentStatus, processingStatus });
 
     return (
         <section className={styles.invoice} aria-labelledby={titleId}>
