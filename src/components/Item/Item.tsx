@@ -14,37 +14,26 @@ export function Item({ item }: ItemProps) {
     return (
         <article className={styles.item} aria-labelledby={titleId}>
             <div className={styles['item__names']}>
-                <div className={styles['item__request']}>
-                    <p className={styles['item__caption']}>
-                        <span className={styles['item__number']}>
-                            {String(item.id).padStart(2, '0')}
-                        </span>
-                        Вы запрашивали
-                    </p>
-                    <h3 id={titleId} className={styles['item__name']}>
-                        {item.clientName}
-                    </h3>
-                </div>
-                <div className={styles['item__offer']}>
-                    <p className={styles['item__caption']}>
-                        <span aria-hidden="true">↳</span>{' '}
-                        {matched ? 'Предлагаем' : 'Предложение'}
-                    </p>
+                <p className={styles['item__caption']}>
+                    <span className={styles['item__number']}>
+                        {String(item.id).padStart(2, '0')}
+                    </span>
                     {matched ? (
-                        <>
-                            <p className={styles['item__supplier']}>
-                                {item.supplierName}
-                            </p>
-                            <p className={styles['item__sku']}>
-                                Артикул: {item.supplierSku}
-                            </p>
-                        </>
+                        `Артикул: ${item.supplierSku}`
                     ) : (
-                        <p className={styles['item__pending']}>
+                        <span className={styles['item__pending']}>
                             Подбираем товар
-                        </p>
+                        </span>
                     )}
-                </div>
+                </p>
+                <h3 id={titleId} className={styles['item__name']}>
+                    {matched ? item.supplierName : item.clientName}
+                </h3>
+                {matched && (
+                    <p className={styles['item__reference']}>
+                        По вашему запросу: {item.clientName}
+                    </p>
+                )}
             </div>
             <div className={styles['item__conditions']}>
                 <dl className={styles['item__figures']}>
