@@ -1,17 +1,13 @@
-import { useState } from 'react';
-import { DemoSwitcher } from '../../components/DemoSwitcher/DemoSwitcher.tsx';
 import {
     createDemoScenario,
     defaultScenarioId,
 } from '../../features/order/scenarios.ts';
-import type { DemoScenarioId } from '../../features/order/types.ts';
 import { Header } from '../../components/Header/Header.tsx';
+import { Status } from '../../components/Status/Status.tsx';
 import styles from './Order.module.css';
 
 export function Order() {
-    const [scenarioId, setScenarioId] =
-        useState<DemoScenarioId>(defaultScenarioId);
-    const scenario = createDemoScenario(scenarioId);
+    const scenario = createDemoScenario(defaultScenarioId);
     const { order } = scenario;
 
     return (
@@ -27,10 +23,7 @@ export function Order() {
                         № {order.number}
                     </span>
                 </h1>
-                <DemoSwitcher
-                    scenario={scenario}
-                    onScenarioChange={setScenarioId}
-                />
+                <Status current={order.processingStatus} />
             </main>
         </>
     );

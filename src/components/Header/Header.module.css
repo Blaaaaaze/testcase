@@ -1,0 +1,33 @@
+.header {
+    display: block;
+}
+
+.header__inner {
+    width: calc(100% - 40px);
+    max-width: 1280px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    min-height: 76px;
+    border-bottom: 1px solid #d6d5cd;
+}
+
+.header__brand {
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.3px;
+    text-decoration: none;
+}
+
+@media (min-width: 768px) {
+    .header__inner {
+        width: calc(100% - 80px);
+        min-height: 100px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .header__inner {
+        width: calc(100% - 112px);
+    }
+}
