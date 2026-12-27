@@ -6,6 +6,7 @@ import { trainingOrder } from './data/order.ts';
 import { createDemoScenario, demoScenarioIds } from './scenarios.ts';
 import { formatMoney } from '../../shared/lib/formatMoney.ts';
 import { getOrderGuidance } from './guidance.ts';
+import { getInvoiceState } from './invoice.ts';
 
 test('training data preserves the 9/10 offer and exact total', () => {
     assert.deepEqual(calculateOrderSummary(trainingOrder.items), {
@@ -93,4 +94,42 @@ test('confirmed guidance requests payment only when an invoice exists', () => {
     order.paymentStatus = 'paid';
     assert.equal(getOrderGuidance(order).actionRequired, false);
     assert.match(getOrderGuidance(order).nextAction, /отгрузке/);
+});
+
+test('invoice stays hidden during processing even when a PDF or payment exists', () => {
+    for (const processingStatus of ['received', 'matching'] as const) {
+        for (const paymentStatus of [
+            'not_invoiced',
+            'unpaid',
+            'paid',
+        ] as const) {
+            assert.equal(
+                getInvoiceState({
+                    ...trainingOrder,
+                    processingStatus,
+                    paymentStatus,
+                }),
+                'proposal_pending',
+            );
+        }
+    }
+});
+
+test('ready and confirmed proposals expose only issued invoices', () => {
+    for (const processingStatus of ['proposal_ready', 'confirmed'] as const) {
+        const order = { ...trainingOrder, processingStatus };
+        assert.equal(
+            getInvoiceState({ ...order, invoice: null }),
+            'invoice_pending',
+        );
+        assert.equal(
+            getInvoiceState({ ...order, paymentStatus: 'not_invoiced' }),
+            'invoice_pending',
+        );
+        assert.equal(getInvoiceState(order), 'available');
+        assert.equal(
+            getInvoiceState({ ...order, paymentStatus: 'paid' }),
+            'available',
+        );
+    }
 });

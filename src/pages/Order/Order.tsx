@@ -7,6 +7,8 @@ import { Buyer } from '../../components/Buyer/Buyer.tsx';
 import { Status } from '../../components/Status/Status.tsx';
 import { OrderInfo } from '../../components/OrderInfo/OrderInfo.tsx';
 import { Items } from '../../components/Items/Items.tsx';
+import { Summary } from '../../components/Summary/Summary.tsx';
+import { Invoice } from '../../components/Invoice/Invoice.tsx';
 import styles from './Order.module.css';
 
 export function Order() {
@@ -30,6 +32,14 @@ export function Order() {
                 <Status current={order.processingStatus} />
                 <OrderInfo order={order} />
                 <Items items={order.items} />
+                <div className={styles['order__summary']}>
+                    <Summary items={order.items} />
+                    <Invoice
+                        processingStatus={order.processingStatus}
+                        invoice={order.invoice}
+                        paymentStatus={order.paymentStatus}
+                    />
+                </div>
             </main>
         </>
     );

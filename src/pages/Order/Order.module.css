@@ -36,7 +36,18 @@
     font-variant-numeric: lining-nums;
 }
 
+.order__summary {
+    display: grid;
+    gap: 32px;
+    padding-top: 32px;
+}
+
 @media (min-width: 768px) {
+    .order__summary {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 48px;
+        padding-top: 40px;
+    }
     .order {
         width: calc(100% - 80px);
         min-height: calc(100svh - 100px);

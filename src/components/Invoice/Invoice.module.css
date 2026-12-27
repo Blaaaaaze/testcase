@@ -1,0 +1,75 @@
+.invoice {
+    min-width: 0;
+}
+
+.invoice__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 16px;
+}
+
+.invoice__title {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.invoice__status {
+    color: #686a61;
+    font-size: 13px;
+}
+
+.invoice__status--unpaid {
+    color: #b43e1d;
+}
+
+.invoice__number {
+    margin-top: 6px;
+    color: #686a61;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.invoice__download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    margin-top: 24px;
+    padding: 12px 16px;
+    color: #f6f5f0;
+    background: #b43e1d;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.invoice__download svg {
+    flex-shrink: 0;
+}
+
+.invoice__format {
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.invoice__note {
+    margin-top: 12px;
+    color: #686a61;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+@media (hover: hover) {
+    .invoice__download:hover {
+        background: #953218;
+    }
+}
+
+@media (min-width: 768px) {
+    .invoice__download {
+        width: fit-content;
+        min-width: 240px;
+    }
+}

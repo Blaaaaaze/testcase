@@ -1,0 +1,32 @@
+.summary {
+    min-width: 0;
+}
+
+.summary__title {
+    color: #686a61;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.summary__amount {
+    margin-top: 12px;
+    font-size: clamp(32px, 8vw, 48px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.summary__count {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.summary__note {
+    max-width: 46ch;
+    margin-top: 8px;
+    color: #686a61;
+    font-size: 13px;
+    line-height: 1.6;
+}
