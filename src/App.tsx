@@ -1,7 +1,7 @@
-import './App.css';
+import { Order } from './pages/Order/Order.tsx';
 
 function App() {
-    return <></>;
+    return <Order />;
 }
 
 export default App;

@@ -1,0 +1,37 @@
+:root {
+    font-family: Inter, 'Segoe UI', sans-serif;
+    color: #292a27;
+    background: #f6f5f0;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+select {
+    font: inherit;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid #b43e1d;
+    outline-offset: 4px;
+}
