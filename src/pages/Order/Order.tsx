@@ -6,6 +6,7 @@ import { Header } from '../../components/Header/Header.tsx';
 import { Buyer } from '../../components/Buyer/Buyer.tsx';
 import { Status } from '../../components/Status/Status.tsx';
 import { OrderInfo } from '../../components/OrderInfo/OrderInfo.tsx';
+import { Items } from '../../components/Items/Items.tsx';
 import styles from './Order.module.css';
 
 export function Order() {
@@ -28,6 +29,7 @@ export function Order() {
                 <Buyer payer={order.payer} />
                 <Status current={order.processingStatus} />
                 <OrderInfo order={order} />
+                <Items items={order.items} />
             </main>
         </>
     );

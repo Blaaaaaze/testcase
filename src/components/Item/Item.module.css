@@ -1,0 +1,140 @@
+.item {
+    display: grid;
+    gap: 24px;
+    padding-block: 28px;
+}
+
+.item__names,
+.item__conditions {
+    min-width: 0;
+}
+
+.item__names {
+    display: grid;
+    gap: 16px;
+}
+
+.item__caption {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: #686a61;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.item__number {
+    font-variant-numeric: tabular-nums;
+}
+
+.item__name {
+    margin: 6px 0 0;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.item__offer {
+    padding-left: 16px;
+    border-left: 1px solid #d6d5cd;
+}
+
+.item__supplier {
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.item__sku {
+    margin-top: 6px;
+    color: #686a61;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.item__pending {
+    margin-top: 6px;
+    color: #b43e1d;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.item__figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.item__figure {
+    min-width: 0;
+}
+
+.item__figure--total {
+    grid-column: 1 / -1;
+}
+
+.item__value {
+    margin: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.item__value--total {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.item__value--unknown {
+    color: #686a61;
+}
+
+.item__shipping {
+    display: grid;
+    gap: 4px;
+    margin-top: 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.item__shipping-label {
+    color: #686a61;
+    font-size: 12px;
+}
+
+@media (min-width: 768px) {
+    .item {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 40px;
+        padding-block: 32px;
+    }
+
+    .item__figures {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .item__figure--total {
+        grid-column: auto;
+    }
+
+    .item__value--total {
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .item {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 64px;
+    }
+
+    .item__value--total {
+        font-size: 20px;
+    }
+}
