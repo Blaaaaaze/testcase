@@ -3,6 +3,7 @@ import {
     defaultScenarioId,
 } from '../../features/order/scenarios.ts';
 import { Header } from '../../components/Header/Header.tsx';
+import { Buyer } from '../../components/Buyer/Buyer.tsx';
 import { Status } from '../../components/Status/Status.tsx';
 import styles from './Order.module.css';
 
@@ -23,6 +24,7 @@ export function Order() {
                         № {order.number}
                     </span>
                 </h1>
+                <Buyer payer={order.payer} />
                 <Status current={order.processingStatus} />
             </main>
         </>
