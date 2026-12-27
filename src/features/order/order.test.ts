@@ -5,6 +5,7 @@ import { calculateOrderSummary } from './calculations.ts';
 import { trainingOrder } from './data/order.ts';
 import { createDemoScenario, demoScenarioIds } from './scenarios.ts';
 import { formatMoney } from '../../shared/lib/formatMoney.ts';
+import { getOrderGuidance } from './guidance.ts';
 
 test('training data preserves the 9/10 offer and exact total', () => {
     assert.deepEqual(calculateOrderSummary(trainingOrder.items), {
@@ -65,4 +66,31 @@ test('money formatting preserves kopecks and known zero', () => {
     assert.equal(normalize(formatMoney(12345)), '123,45 ₽');
     assert.equal(normalize(formatMoney(0)), '0 ₽');
     assert.throws(() => formatMoney(1.5), RangeError);
+});
+
+test('guidance follows processing and keeps partial payment separate', () => {
+    const matching = getOrderGuidance(trainingOrder);
+    assert.equal(matching.title, 'Подобрано: 9 из 10');
+    assert.equal(matching.actionRequired, false);
+    const paid = getOrderGuidance(createDemoScenario('paid').order);
+    assert.equal(paid.title, matching.title);
+    assert.match(paid.description, /подбор продолжается/);
+    assert.equal(paid.actionRequired, false);
+    assert.equal(
+        getOrderGuidance(createDemoScenario('proposal_ready').order)
+            .actionRequired,
+        true,
+    );
+});
+
+test('confirmed guidance requests payment only when an invoice exists', () => {
+    const { order } = createDemoScenario('confirmed');
+    assert.equal(getOrderGuidance(order).actionRequired, false);
+    order.paymentStatus = 'unpaid';
+    assert.equal(getOrderGuidance(order).actionRequired, false);
+    order.invoice = structuredClone(trainingOrder.invoice);
+    assert.equal(getOrderGuidance(order).actionRequired, true);
+    order.paymentStatus = 'paid';
+    assert.equal(getOrderGuidance(order).actionRequired, false);
+    assert.match(getOrderGuidance(order).nextAction, /отгрузке/);
 });

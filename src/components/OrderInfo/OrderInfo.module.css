@@ -1,0 +1,57 @@
+.order-info {
+    display: grid;
+    gap: 24px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #d6d5cd;
+}
+
+.order-info__progress,
+.order-info__action {
+    min-width: 0;
+}
+
+.order-info__title {
+    margin-bottom: 8px;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+}
+
+.order-info__description {
+    max-width: 52ch;
+    color: #686a61;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.order-info__label {
+    margin: 0 0 8px;
+    color: #686a61;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.order-info__label--required {
+    color: #b43e1d;
+}
+
+.order-info__instruction {
+    max-width: 48ch;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+    .order-info {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 48px;
+        padding-bottom: 40px;
+    }
+
+    .order-info__title {
+        font-size: 28px;
+    }
+}
