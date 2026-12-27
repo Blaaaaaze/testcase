@@ -7,15 +7,12 @@ export interface Payer {
     kpp: string;
     address: string;
     email: string;
-    isFictional: boolean;
-    note: string;
 }
 
 export interface Invoice {
     number: string;
     filename: string;
     url: string;
-    isTraining: boolean;
 }
 
 interface ItemBase {

@@ -57,9 +57,6 @@ export function Buyer({ payer }: BuyerProps) {
                         </dd>
                     </div>
                 </dl>
-                {payer.isFictional && (
-                    <p className={styles['buyer__note']}>{payer.note}</p>
-                )}
             </details>
         </section>
     );

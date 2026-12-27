@@ -1,25 +1,82 @@
 .demo-switcher {
+    flex-shrink: 0;
+}
+
+.demo-switcher__desktop {
+    display: none;
+}
+
+.demo-switcher__trigger,
+.demo-switcher__option {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-8) var(--space-16);
-}
-
-.demo-switcher__label {
-    color: var(--color-muted);
-    font-size: var(--font-size-13);
-}
-
-.demo-switcher__select {
+    gap: var(--space-8);
     min-height: var(--control-size);
-    max-width: 100%;
-    padding: var(--space-8) var(--space-24) var(--space-8) 0;
-    color: var(--color-text);
-    background: transparent;
+    padding: 0;
     border: 0;
-    border-bottom: var(--line-width) solid var(--color-border);
-    border-radius: 0;
+    background: transparent;
+    color: var(--color-text);
     font: inherit;
-    font-size: var(--font-size-16);
     cursor: pointer;
+}
+
+.demo-switcher__trigger {
+    list-style: none;
+    color: var(--color-muted);
+    font-size: var(--font-size-14);
+}
+
+.demo-switcher__trigger::-webkit-details-marker {
+    display: none;
+}
+
+.demo-switcher__option {
+    width: 100%;
+    justify-content: space-between;
+    padding-block: var(--space-12);
+    text-align: left;
+}
+
+.demo-switcher__option + .demo-switcher__option {
+    border-top: var(--line-width) solid var(--color-divider);
+}
+
+.demo-switcher__option[aria-pressed='true'] {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+@media (hover: hover) {
+    .demo-switcher__trigger:hover,
+    .demo-switcher__option:hover {
+        color: var(--color-accent);
+    }
+}
+
+@media (min-width: 768px) {
+    .demo-switcher__mobile {
+        display: none;
+    }
+
+    .demo-switcher__desktop {
+        display: block;
+        position: relative;
+    }
+
+    .demo-switcher__desktop[open] .demo-switcher__arrow {
+        transform: rotate(180deg);
+    }
+
+    .demo-switcher__dropdown {
+        position: absolute;
+        z-index: 2;
+        right: 0;
+        top: calc(100% + var(--space-4));
+        width: 280px;
+        padding: var(--space-8) var(--space-20);
+        background: var(--color-background);
+        border: var(--line-width) solid var(--color-divider);
+        box-shadow: 0 8px 24px rgb(41 42 39 / 8%);
+        font-size: var(--font-size-14);
+    }
 }

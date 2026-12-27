@@ -15,7 +15,6 @@ interface InvoiceProps {
 
 export function Invoice({ invoice, paymentStatus, state }: InvoiceProps) {
     const titleId = useId();
-    const noteId = useId();
 
     return (
         <section className={styles.invoice} aria-labelledby={titleId}>
@@ -42,9 +41,6 @@ export function Invoice({ invoice, paymentStatus, state }: InvoiceProps) {
                         className={styles['invoice__download']}
                         href={`${import.meta.env.BASE_URL}${invoice.url.replace(/^\/+/, '')}`}
                         download={invoice.filename}
-                        aria-describedby={
-                            invoice.isTraining ? noteId : undefined
-                        }
                     >
                         <svg
                             width="20"
@@ -64,11 +60,6 @@ export function Invoice({ invoice, paymentStatus, state }: InvoiceProps) {
                         Скачать счёт
                         <span className={styles['invoice__format']}>PDF</span>
                     </a>
-                    {invoice.isTraining && (
-                        <p id={noteId} className={styles['invoice__note']}>
-                            Учебный счёт. Не предназначен для оплаты.
-                        </p>
-                    )}
                 </>
             ) : (
                 <p className={styles['invoice__note']}>
